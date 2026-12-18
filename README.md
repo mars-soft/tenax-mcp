@@ -1,20 +1,31 @@
 # Tenax MCP
 
-Tenax gives coding agents instant episodic memory across every past session and repository log—cutting total LLM token consumption by **55.3%** and completing real engineering tasks **2.8× faster** with zero regressions. Across OpenAI, Google, and Anthropic native harnesses, Tenax lifts frontier accuracy from **84.4% to 97.8%** with millisecond retrieval (`~145–260 ms`) and zero LLM calls in the memory layer. Paired with Tenax's spill and log digest engine, unbounded `>4 KB` command outputs and CI logs shrink by **97.8%** (`<= 2 KB` inline) in `1.6 ms` while preserving **100% of build and test failures**.
+Tenax gives coding agents instant episodic memory across past sessions and repository logs—cutting token consumption by **55.3%** and completing cross-session log recall tasks **2.8× faster** with zero regressions while lifting frontier accuracy from **84.4% to 97.8%**. Its spill and log digest engine shrinks unbounded `>4 KB` command outputs and CI logs by **97.8%** (`<= 2 KB` inline) in `1.6 ms` while preserving **100% of build and test failures**. Across full daily coding workloads (`8,163` real sessions, `460.6K` turns), live session recall and spill digesting already trim `~10K–18K` raw tokens per turn, with **~25% overall token reduction anticipated** once Semantic Code Search *(coming soon)* joins the stack.
 
 > **Public Beta** — Zero-dependency Model Context Protocol (MCP) client and CLI for [Tenax Cloud](https://mars-software.com/studio/tenax/). Connects Claude Code, Codex CLI, Gemini agents, Cursor, and custom MCP harnesses to Tenax Cloud while keeping your session logs on local disk.
 
 ## Benchmarks
 
-### Token Usage
+### Token Usage (Session-Log Recall & Overall Workload Estimates)
 
 ![Tenax Token Efficiency](./assets/tenax-token-usage.png)
+
+Modeled across **8,163 real coding sessions (460,557 agent turns · 106.5B raw tokens)**:
+
+| Harness / Provider | Avg Raw / Turn | Avg Weighted / Turn | Live Savings (Recall + Spill) | Anticipated Overall (+ Code Search *Coming Soon*) |
+| --- | ---: | ---: | --- | --- |
+| **Claude Code** | 222.8K | 32.3K | ~4.5% raw (~10.1K/turn) | ~25.0% weighted / ~29.3% raw (~65.2K/turn) |
+| **Codex CLI** | 157.8K | 20.8K | ~6.9% raw (~10.9K/turn) | ~18.3% weighted / ~21.3% raw (~33.6K/turn) |
+| **IDE Agents (Gemini)** | 266.7K | 40.8K | ~6.7% raw (~18.0K/turn) | ~21.0% weighted / ~26.5% raw (~70.7K/turn) |
+| **All Harnesses Pooled** | **231.2K** | **34.1K** | **~5.9% raw (~13.6K/turn)** | **~25% overall** (22.5% weighted / 27.2% raw · ~63K/turn) |
+
+*Weighted tokens reflect standard provider prompt-caching ratios (1× uncached input, 1.25× cache write, 0.1× cache read, 5× output). Semantic Code Search is currently in training (**coming soon**) and is not yet included in live measured numbers.*
 
 ### Search & Retrieval Accuracy
 
 ![Tenax Search & Retrieval Accuracy](./assets/tenax-search-accuracy.png)
 
-### Task Timing & Query Speed
+### Session-Log Task Timing & Query Speed
 
 ![Tenax Task Timing & Query Latency](./assets/tenax-timing-latency.png)
 
@@ -22,7 +33,7 @@ Tenax gives coding agents instant episodic memory across every past session and 
 
 ![Tenax Spill & Log Digest Savings](./assets/tenax-spill-log-savings.png)
 
-*Episodic recall (`tenax_recall`, `tenax_search_thread`, `tenax_read_session`, `tenax_sync`, `tenax_status`) runs today through this Public Beta thin MCP client and Tenax Cloud. The PreToolUse spill and log digest hook runs in the native Tenax hook stack.*
+*Episodic recall (`tenax_recall`, `tenax_search_thread`, `tenax_read_session`, `tenax_sync`, `tenax_status`) runs today through this Public Beta thin MCP client and Tenax Cloud. The PreToolUse spill and log digest hook runs in the native Tenax hook stack; Semantic Code Search is coming soon.*
 
 ## Requirements
 
