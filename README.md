@@ -1,29 +1,51 @@
 # Tenax MCP
 
-Thin Model Context Protocol (MCP) client and CLI for [Tenax Cloud](https://mars-software.com/studio/tenax/) episodic memory.
+Tenax gives coding agents instant episodic memory across every past session and repository log—cutting total LLM token consumption by **55.3%** and completing real engineering tasks **2.8× faster** with zero regressions. Across OpenAI, Google, and Anthropic native harnesses, Tenax lifts frontier accuracy from **84.4% to 97.8%** with millisecond retrieval (`~145–260 ms`) and zero LLM calls in the memory layer. Paired with Tenax's spill and log digest engine, unbounded `>4 KB` command outputs and CI logs shrink by **97.8%** (`<= 2 KB` inline) in `1.6 ms` while preserving **100% of build and test failures**.
 
-Zero npm dependencies. Connects Claude Code, Codex CLI, Gemini agents, Cursor, and custom MCP harnesses to Tenax Cloud while keeping your agent transcripts on local disk.
+> **Public Beta** — Zero-dependency Model Context Protocol (MCP) client and CLI for [Tenax Cloud](https://mars-software.com/studio/tenax/). Connects Claude Code, Codex CLI, Gemini agents, Cursor, and custom MCP harnesses to Tenax Cloud while keeping your session logs on local disk.
+
+## Benchmarks
+
+### Token Usage
+
+![Tenax Token Efficiency](./assets/tenax-token-usage.png)
+
+### Search & Retrieval Accuracy
+
+![Tenax Search & Retrieval Accuracy](./assets/tenax-search-accuracy.png)
+
+### Task Timing & Query Speed
+
+![Tenax Task Timing & Query Latency](./assets/tenax-timing-latency.png)
+
+### Spill & Log Digest Savings
+
+![Tenax Spill & Log Digest Savings](./assets/tenax-spill-log-savings.png)
+
+*Episodic recall (`tenax_recall`, `tenax_search_thread`, `tenax_read_session`, `tenax_sync`, `tenax_status`) runs today through this Public Beta thin MCP client and Tenax Cloud. The PreToolUse spill and log digest hook runs in the native Tenax hook stack.*
 
 ## Requirements
 
 - Node.js 18+ (Node.js 22.15+ automatically enables native `zstd` request compression)
-- A Tenax Cloud API key — request access at [mars-software.com/contact](https://mars-software.com/contact/)
+- A **Tenax Cloud Public Beta API key** — request access at [mars-software.com/contact](https://mars-software.com/contact/)
 
-## Quick Start
+## Quick Start (Public Beta)
 
-1. Initialize configuration and auto-detect local agent session log directories (`~/.claude/projects`, `~/.codex/sessions`, and Antigravity transcripts):
+1. Request your Public Beta API key at [mars-software.com/contact](https://mars-software.com/contact/).
+
+2. Initialize configuration and auto-detect local agent session log directories (`~/.claude/projects`, `~/.codex/sessions`, and Antigravity transcripts):
 
 ```bash
 npx -y github:mars-soft/tenax-mcp init --api-key YOUR_TENAX_API_KEY
 ```
 
-2. Run initial pointer sync:
+3. Run initial pointer sync:
 
 ```bash
 npx -y github:mars-soft/tenax-mcp sync
 ```
 
-3. Register the stdio MCP server in your harness:
+4. Register the stdio MCP server in your harness:
 
 ### Claude Code
 
